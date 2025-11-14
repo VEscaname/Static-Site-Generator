@@ -12,12 +12,11 @@ class TestHTMLNode(unittest.TestCase):
 
     def test_02(self):
         html_node = HTMLNode("p","Test HTML Node", [], {"href":"https://www.google.com","target":"_blank"})
-        self.assertEqual(html_node.props_to_html, ' href="https://www.google.com" target="_blank"')
+        self.assertEqual(html_node.props_to_html(), ' href="https://www.google.com" target="_blank"')
 
     def test_03(self):
         html_node = HTMLNode("p","Test HTML Node", [], {"href":"https://www.google.com","target":"_blank"})
-        print(html_node)
-        pass 
+        self.assertEqual(f"{html_node}", "HTMLNode(p,Test HTML Node,[],{'href': 'https://www.google.com', 'target': '_blank'})")
 
 if __name__ == "__main__":
     unittest.main()

@@ -13,8 +13,9 @@ class HTMLNode:
         if self.props:
             html_props = []
             for key,value in self.props.items():
-                html_props.append(f' {key}="value"')
+                html_props.append(f' {key}="{value}"')
             return "".join(html_props)
 
-    def __repr__(self)
+    def __repr__(self):
         return f"HTMLNode({self.tag},{self.value},{self.children},{self.props})"
+
