@@ -24,7 +24,7 @@ class LeafNode(HTMLNode):
         super().__init__(tag=tag, value=value, children=None, props=props)
 
     def to_html(self):
-        if not self.value:
+        if self.value == None:
             raise ValueError("All leaf nodes must have a value")
         if self.tag == None:
             return str(self.value)
