@@ -31,3 +31,21 @@ class LeafNode(HTMLNode):
 
         return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
 
+class ParentNode(HTMLNode):
+    def __init__(self,tag,children,props=None):
+        super().__init__(tag=tag, value=None, children=children, props=props)
+
+    def to_html(self):
+        if not self.tag:
+            raise ValueError("A parent node must have a tag")
+        if not self.children:
+            raise ValueError("A parent node must have children")
+
+        html_node = []
+
+        for child in self.children:
+            html_node.append(child.to_html())
+        
+        return f"<{self.tag}{self.props_to_html()}>{''.join(html_node)}</{self.tag}>"
+
+
