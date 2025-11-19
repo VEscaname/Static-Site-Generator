@@ -24,4 +24,22 @@ def text_node_to_html_node(text_node):
         case _:
             raise Exception("Invalid Text Type")
 
+def split_nodes_delimiter(old_nodes,delimiter, text_type):
+    new_nodes = []
+    for old_node in old_nodes:
+        if old_node.text_type != TextType.TEXT:
+            new_nodes.append(old_node)
+        if old_node.text.count(delimiter) % 2 != 0:
+            raise Exception(f"Invalid node: The node {old_node.text} doesn't contain matching {delimiter} delimiters")
+
+        start_with_delimiter = int(old_node.text.startswith(delimiter))
+        substrings = old_node.text.split(delimiter)
+        txt_nodes = []
+
+        for i in range(start_with_delimiter,len(substrings)):
+            txt_type = TextType.TEXT if i % 2 == 0 else text_type
+            txt_nodes.append(TextNode(substrings[i],txt_type))
+        new_nodes.extend(txt_nodes)
+
+    return new_nodes
 
